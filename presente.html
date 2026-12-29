@@ -188,10 +188,11 @@ details p{padding:0 0 22px;color:var(--po)}.duv h2{margin-bottom:26px}
 var VIDEO_ID="WxWqQs_ON10",PING="https://script.google.com/macros/s/AKfycbyqNJ0UJQ2oPPVoyzQ3zc_2GjZGLDrTsagEPwc3pNqsY0EQxTO8Kzf4NAYU0RPcgYEk/exec";
 // contador: so o nome do evento, uma vez por visita
 function t(e){try{if(navigator.webdriver||/naocontar/.test(location.search))return;try{if(sessionStorage.getItem("pg_"+e))return;sessionStorage.setItem("pg_"+e,"1")}catch(x){}navigator.sendBeacon(PING,"pg:"+e)}catch(x){}}
+function medir(f){function ligar(){var p=new YT.Player(f),iv=setInterval(function(){if(!p.getDuration)return;var d=p.getDuration(),s=p.getPlayerState();if(!d||(s!==1&&s!==0))return;var x=p.getCurrentTime()/d;if(x>=.25)t("v25");if(x>=.5)t("v50");if(x>=.75)t("v75");if(x>=.95||s===0){t("vfim");clearInterval(iv)}},2000)}if(window.YT&&YT.Player)ligar();else{window.onYouTubeIframeAPIReady=ligar;var a=document.createElement("script");a.src="https://www.youtube.com/iframe_api";document.head.appendChild(a)}}
 t("abrir");
 var pl=document.getElementById("play");
 pl.onclick=function(){t("play");if(!VIDEO_ID){pl.querySelector("small").textContent="O vídeo entra aqui quando o link estiver pronto";return}
-var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+VIDEO_ID+"?autoplay=1&playsinline=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="Aula 1 do Método LUPA";var V=document.getElementById("video");V.classList.add("toca");V.replaceChildren(f)};
+var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+VIDEO_ID+"?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin="+encodeURIComponent(location.origin);f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="Aula 1 do Método LUPA";var V=document.getElementById("video");V.classList.add("toca");V.replaceChildren(f);medir(f)};
 document.querySelectorAll("a[data-l]").forEach(function(a){a.addEventListener("click",function(){if(/kiwify/.test(a.href))t("comprar")})});
 var b=document.getElementById("barra"),v={};
 var o=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.id||e.target.className]=e.isIntersecting;if(e.target.id=="preco"&&e.isIntersecting){var x=b.firstChild;x.href=x.dataset.h;x.textContent="Quero o curso completo, R$ 27"}});b.classList.toggle("on",!v["pres c"]&&!v.faltam&&!v.preco)});
